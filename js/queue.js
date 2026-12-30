@@ -46,7 +46,7 @@ async function showQueue() {
     link.className = 'button button-secondary';
     link.href = `summary.html?id=${encodeURIComponent(item.id)}`;
     link.textContent = 'Open summary';
-    card.append(link);
+    git add .if (sessionStorage.getItem('wosanova-role') !== 'Home care coordinator') card.append(link);
 
     queue.append(card);
   });
