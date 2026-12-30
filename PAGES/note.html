@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session note | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/note.js" defer></script>
+  <script src="../js/addendum.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="queue.html">Back to queue</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Session note</h1>
+    <p id="patient-line"></p>
+    <p class="danger" id="precautions-line"></p>
+    <p><strong>Unstable vitals or a red flag? Stop and alert a clinician now.</strong></p>
+
+    <form class="form-card" id="note-form" method="post">
+      <fieldset id="note-fields">
+        <legend>SOAP note</legend>
+
+        <label for="subjective">Subjective (what the patient reports)</label>
+        <textarea id="subjective" name="subjective" rows="3" required></textarea>
+
+        <label for="objective">Objective (findings and vitals)</label>
+        <textarea id="objective" name="objective" rows="3" required></textarea>
+
+        <label for="assessment">Assessment</label>
+        <textarea id="assessment" name="assessment" rows="3" required></textarea>
+
+        <label for="plan">Plan</label>
+        <textarea id="plan" name="plan" rows="3" required></textarea>
+
+        <label class="consent"><input type="checkbox" name="redFlag"> Red flag noticed</label>
+
+        <button class="button button-secondary" type="submit" value="draft" id="draft-button" formnovalidate>Save draft</button>
+        <button class="button button-primary" type="submit" value="sign" id="sign-button">Sign note</button>
+      </fieldset>
+      <p id="form-status" role="status"></p>
+    </form>
+
+        <section id="addendum-section" aria-labelledby="addendum-title" hidden>
+      <h2 id="addendum-title">Addenda</h2>
+      <div id="addendum-list"></div>
+
+      <form class="form-card" id="addendum-form" method="post">
+        <fieldset>
+          <legend>Add to this record</legend>
+
+          <label for="addendum-text">Addition or comment</label>
+          <textarea id="addendum-text" name="text" rows="3" required></textarea>
+
+          <label for="addendum-reason">Reason for adding it</label>
+          <input type="text" id="addendum-reason" name="reason" required>
+        </fieldset>
+        <button class="button button-primary" type="submit">Save addendum</button>
+        <p id="addendum-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

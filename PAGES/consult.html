@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultation | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/orders.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="triage.html">Emergency board</a>
+      <a href="referral.html">New referral</a>
+      <a href="wards.html">Ward beds</a>
+      <a href="login.html">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Consultation</h1>
+    <form class="form-card" id="order-form" method="post">
+      <fieldset>
+        <legend>New order</legend>
+        <label>Patient name <input type="text" name="patient" required></label>
+        <label>Hospital number <input type="text" name="number" required></label>
+        <label>Allergies (write "None known" if none) <input type="text" name="allergies" required></label>
+        <label>Clinical note <textarea name="note" rows="3" required></textarea></label>
+        <label>Send to
+          <select name="type" required>
+            <option value="">Choose one</option>
+            <option>Laboratory</option><option>Imaging</option><option>Pharmacy</option>
+          </select>
+        </label>
+        <label>Test, image or prescription <textarea name="request" rows="2" required></textarea></label>
+      </fieldset>
+      <button class="button button-primary" type="submit">Send order</button>
+    </form>
+    <h2>Orders and results</h2>
+    <section id="order-list" aria-label="Orders"></section>
+  </main>
+</body>
+</html>

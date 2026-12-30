@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/appointments.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="intake.html">Intake desk</a>
+      <a href="login.html">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Appointments</h1>
+    <form class="form-card" id="booking-form" method="post">
+      <fieldset>
+        <legend>Book an appointment</legend>
+        <label for="request">From a public request (optional)</label>
+        <select id="request"></select>
+        <label>Patient name <input type="text" name="patient" required></label>
+        <label>Phone <input type="tel" name="phone" required></label>
+        <label>Service
+          <select name="service" required>
+            <option value="">Choose one</option>
+            <option>Doctor</option><option>Nursing</option><option>Physiotherapy</option>
+            <option>Pharmacy</option><option>Laboratory</option><option>Radiography</option>
+          </select>
+        </label>
+        <label>Date <input type="date" name="date" required></label>
+        <label>Time <input type="time" name="time" required></label>
+      </fieldset>
+      <button class="button button-primary" type="submit">Book</button>
+      <p id="form-status" role="status"></p>
+    </form>
+    <h2>Upcoming</h2>
+    <section id="diary" aria-label="Booked appointments"></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/messages.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="my-exercises.html">My exercises</a>
+      <a href="queue.html" id="staff-link" hidden>Staff queue</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Messages</h1>
+    <p class="danger">Not for emergencies. If it is urgent, go to the nearest hospital now.</p>
+    <label for="patient">Patient</label>
+    <select class="search-input" id="patient"></select>
+    <section id="thread" aria-label="Messages"></section>
+    <form class="form-card" id="message-form" method="post">
+      <label for="text">Your message</label>
+      <textarea id="text" name="text" rows="3" required></textarea>
+      <button class="button button-primary" type="submit">Send</button>
+    </form>
+  </main>
+</body>
+</html>

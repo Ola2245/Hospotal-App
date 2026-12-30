@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise plan | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/exercise-plan.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="queue.html">Back to queue</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Exercise plan</h1>
+    <p id="patient-line"></p>
+    <p class="danger" id="warning-line"></p>
+    <section id="exercise-list" aria-label="Current exercises"></section>
+
+    <form class="form-card" id="exercise-form" method="post" hidden>
+      <fieldset>
+        <legend>Add an exercise</legend>
+        <label for="name">Exercise name</label>
+        <input type="text" id="name" name="name" required>
+        <label for="instructions">Instructions in plain words</label>
+        <textarea id="instructions" name="instructions" rows="3" required></textarea>
+        <label for="sets">Sets</label>
+        <input type="number" id="sets" name="sets" min="1" required>
+        <label for="reps">Repetitions</label>
+        <input type="number" id="reps" name="reps" min="1" required>
+        <label for="frequency">How often</label>
+        <input type="text" id="frequency" name="frequency" required>
+        <label for="link">Picture or video link (optional)</label>
+        <input type="url" id="link" name="link" pattern="https://.*">
+        <label for="equipment">Equipment needed (or "None")</label>
+        <input type="text" id="equipment" name="equipment" required>
+        <label for="stop-when">Stop and contact us if</label>
+        <input type="text" id="stop-when" name="stopWhen" required>
+      </fieldset>
+      <button class="button button-primary" type="submit">Add to plan</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intake desk | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/intake.js" defer></script>
+  <script src="../js/requests.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="appointments.html">Appointments</a>
+      <a href="billing.html">Billing</a>
+      <a href="login.html">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Intake desk</h1>
+    <section aria-labelledby="requests-title">
+      <h2 id="requests-title">New appointment requests</h2>
+      <p class="danger">Danger signs in a request? Alert a clinician now.</p>
+      <div id="request-list"></div>
+    </section>
+    <h2>Referred patients</h2>
+    <label for="search">Find patient (name or hospital number)</label>
+    <input class="search-input" type="search" id="search">
+    <section id="patient-list" aria-label="Referred patients"></section>
+  </main>
+</body>
+</html>

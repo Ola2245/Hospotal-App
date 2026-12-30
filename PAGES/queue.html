@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live queue | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/queue.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+        <a href="review.html">Review inbox</a>
+        <a href="queue.html">Live queue</a>
+        <a href="visits.html">Home visits</a>
+        <a href="consult.html">Consultation</a>
+        <a href="login.html">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Live queue</h1>
+    <label for="department">Department</label>
+    <select class="search-input" id="department">
+      <option value="">All departments</option>
+      <option>Physiotherapy</option>
+      <option>Nursing</option>
+      <option>Pharmacy</option>
+      <option>Laboratory</option>
+      <option>Radiography</option>
+      <option>Doctor (specialist)</option>
+    </select>
+    <section id="queue" aria-label="Patients in order of priority"></section>
+  </main>
+</body>
+</html>

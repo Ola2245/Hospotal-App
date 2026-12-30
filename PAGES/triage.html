@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triage and emergency | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/triage.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="wards.html">Ward beds</a>
+      <a href="consult.html">Consultation</a>
+      <a href="login.html">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Triage and emergency</h1>
+    <p class="danger">Patient not breathing or unresponsive? Call for help and start emergency care first.</p>
+
+    <form class="form-card" id="triage-form" method="post" hidden>
+      <fieldset>
+        <legend>New arrival (adult)</legend>
+        <label>Name or "Unknown" <input type="text" name="name" required></label>
+        <label>Main complaint <input type="text" name="complaint" required></label>
+        <label>Breaths per minute <input type="number" name="rr" min="0"></label>
+        <label>Heart rate <input type="number" name="hr" min="0"></label>
+        <label>Blood pressure <input type="text" name="bp"></label>
+        <label>Temperature °C <input type="number" name="temp" step="0.1"></label>
+        <label>Oxygen saturation % <input type="number" name="spo2" min="0" max="100"></label>
+        <label>Consciousness
+          <select name="avpu" required>
+            <option value="">Choose one</option>
+            <option>Alert</option><option>Confused</option><option>Voice</option>
+            <option>Pain</option><option>Unresponsive</option>
+          </select>
+        </label>
+        <label>Triage colour (from the SATS chart)
+          <select name="colour" required>
+            <option value="">Choose one</option>
+            <option>Red</option><option>Orange</option><option>Yellow</option><option>Green</option>
+          </select>
+        </label>
+      </fieldset>
+      <button class="button button-primary" type="submit">Add to board</button>
+    </form>
+
+    <h2>Emergency board</h2>
+    <section id="board" aria-label="Patients by urgency"></section>
+  </main>
+</body>
+</html>

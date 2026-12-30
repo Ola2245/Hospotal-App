@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/billing.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="intake.html">Intake desk</a>
+      <a href="login.html">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Billing</h1>
+    <form class="form-card" id="bill-form" method="post">
+      <fieldset>
+        <legend>New bill</legend>
+        <label>Patient name <input type="text" name="patient" required></label>
+        <label>Hospital number <input type="text" name="number" required></label>
+        <label>Service <input type="text" name="service" required></label>
+        <label>Amount (₦, digits only) <input type="text" name="amount" inputmode="numeric" pattern="[1-9][0-9]*" required></label>
+        <label>Payer
+          <select name="payer" required>
+            <option>Self</option><option>NHIA</option><option>Private insurance</option>
+          </select>
+        </label>
+      </fieldset>
+      <button class="button button-primary" type="submit">Create bill</button>
+    </form>
+    <h2>Bills</h2>
+    <section id="bills" aria-label="Bills"></section>
+  </main>
+</body>
+</html>

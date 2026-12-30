@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My exercises | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/my-exercises.js" defer></script>
+  <script src="../js/progress.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="messages.html">Messages</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>My exercises</h1>
+    <p class="danger">Emergency? Go to the nearest hospital now.</p>
+    <p>Practice screen: choose a test patient.</p>
+    <label for="patient">Patient</label>
+    <select class="search-input" id="patient"></select>
+    <section id="my-list" aria-label="My exercises"></section>
+    <form class="form-card" id="progress-form" method="post" hidden>
+      <fieldset>
+        <legend>How did it go today?</legend>
+        <label for="done">Exercises done</label>
+        <select id="done" name="done" required>
+          <option value="">Choose one</option>
+          <option>All</option>
+          <option>Some</option>
+          <option>None</option>
+        </select>
+        <label for="pain">Pain score (0 to 10)</label>
+        <input type="number" id="pain" name="pain" min="0" max="10" required>
+        <label for="problem">Any problem? (optional)</label>
+        <textarea id="problem" name="problem" rows="2"></textarea>
+        <label class="consent"><input type="checkbox" name="danger"> I have calf pain, swelling, chest pain or breathlessness</label>
+      </fieldset>
+      <button class="button button-primary" type="submit">Save my progress</button>
+    </form>
+    <p id="progress-status" role="status"></p>
+  </main>
+</body>
+</html>

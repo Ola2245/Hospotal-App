@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New referral | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/referral.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="consult.html">Consultation</a>
+      <a href="queue.html">Live queue</a>
+      <a href="triage.html">Emergency board</a>
+      <a href="wards.html">Ward beds</a>
+      <a href="login.html">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>New referral</h1>
+    <p>Practice screen: use made-up patients only.</p>
+    <p><strong>Unstable vitals or suspected DVT? Alert a clinician now. Do not wait in the queue.</strong></p>
+
+    <form class="form-card" id="referral-form" method="post">
+      <fieldset>
+        <legend>Patient</legend>
+        <label for="patient-name">Patient name</label>
+        <input type="text" id="patient-name" name="patientName" required>
+
+        <label for="hospital-number">Hospital number</label>
+        <input type="text" id="hospital-number" name="hospitalNumber" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Referral</legend>
+        <label for="department">Refer to</label>
+        <select id="department" name="department" required>
+          <option value="">Choose one</option>
+          <option>Physiotherapy</option>
+          <option>Nursing</option>
+          <option>Pharmacy</option>
+          <option>Laboratory</option>
+          <option>Radiography</option>
+          <option>Doctor (specialist)</option>
+        </select>
+
+        <label for="diagnosis">Diagnosis</label>
+        <input type="text" id="diagnosis" name="diagnosis" required>
+
+        <label for="history">What happened</label>
+        <textarea id="history" name="history" rows="3" required></textarea>
+
+        <label for="goal">Goal of referral</label>
+        <input type="text" id="goal" name="goal" required>
+
+        <label for="precautions">Precautions and red flags (blank = Not assessed)</label>
+        <textarea id="precautions" name="precautions" rows="3"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Priority and visit</legend>
+        <label for="urgency">Urgency</label>
+        <select id="urgency" name="urgency" required>
+          <option value="">Choose one</option>
+          <option>Urgent: today</option>
+          <option>Soon</option>
+          <option>Routine</option>
+        </select>
+
+        <label for="visit-type">Visit type</label>
+        <select id="visit-type" name="visitType" required>
+          <option value="">Choose one</option>
+          <option>New assessment (45 min)</option>
+          <option>Follow-up (15 min)</option>
+        </select>
+
+        <label for="care-location">Care location</label>
+        <select id="care-location" name="careLocation">
+          <option>Clinic</option>
+          <option>Home care recommended</option>
+        </select>
+
+        <label for="home-reason">Reason for home care (if recommended)</label>
+        <textarea id="home-reason" name="homeReason" rows="2"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Documents attached</legend>
+        <label class="consent"><input type="checkbox" name="hasImaging"> Imaging (X-ray or MRI)</label>
+        <label class="consent"><input type="checkbox" name="hasNotes"> Surgical or clinical notes</label>
+      </fieldset>
+
+      <button class="button button-primary" type="submit">Send referral</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

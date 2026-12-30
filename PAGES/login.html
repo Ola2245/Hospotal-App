@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff login | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/login.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Back to home</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Staff login</h1>
+    <p>Practice login: do not type a real password.</p>
+
+    <form class="form-card" id="login-form" method="post">
+      <fieldset>
+        <legend>Sign in</legend>
+
+        <label for="staff-email">Work email</label>
+        <input type="email" id="staff-email" name="email" autocomplete="username" required>
+
+        <label for="staff-password">Password</label>
+        <input type="password" id="staff-password" name="password" autocomplete="off" required>
+
+        <label for="role">Role (practice only)</label>
+        <select id="role" name="role" required>
+          <option value="">Choose one</option>
+          <option>Doctor</option>
+          <option>Front desk</option>
+          <option>Triage nurse</option>
+          <option>Physiotherapist</option>
+          <option>Physio student</option>
+          <option>Lead physiotherapist</option>
+          <option>Home care coordinator</option>
+          <option>Admin</option>
+          <option>Lab scientist</option>
+          <option>Radiographer</option>
+          <option>Pharmacist</option>
+        </select>
+      </fieldset>
+
+      <button class="button button-primary" type="submit">Sign in</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

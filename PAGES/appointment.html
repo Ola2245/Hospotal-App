@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an appointment | Wosanova</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/component.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/appointment.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="../index.html">Wosanova</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html">Back to home</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Book an appointment</h1>
+    <p><strong>Emergency? Do not use this form. Go to the nearest hospital now.</strong></p>
+    <p>Practice form: nothing is sent yet, so use made-up details.</p>
+
+    <form class="form-card" id="appointment-form" method="post">
+      <fieldset>
+        <legend>Your details</legend>
+
+        <label for="full-name">Full name</label>
+        <input type="text" id="full-name" name="fullName" autocomplete="name" required>
+
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+
+        <label for="email">Email (optional)</label>
+        <input type="email" id="email" name="email" autocomplete="email">
+
+        <label for="birth-date">Date of birth</label>
+        <input type="date" id="birth-date" name="birthDate" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your visit</legend>
+
+        <label for="service">Service needed</label>
+        <select id="service" name="service" required>
+          <option value="">Choose one</option>
+          <option>Doctor</option>
+          <option>Nursing</option>
+          <option>Physiotherapy</option>
+          <option>Pharmacy</option>
+          <option>Laboratory</option>
+          <option>Radiography</option>
+          <option>Not sure</option>
+        </select>
+
+        <label for="visit-date">Preferred date</label>
+        <input type="date" id="visit-date" name="visitDate" required>
+
+        <label for="care-location">Where should care happen?</label>
+        <select id="care-location" name="careLocation">
+          <option value="clinic">Clinic visit</option>
+          <option value="home">Home care (needs approval)</option>
+        </select>
+
+        <label for="reason">Reason for visit</label>
+        <textarea id="reason" name="reason" rows="4" required></textarea>
+      </fieldset>
+
+      <label class="consent">
+        <input type="checkbox" name="consent" required>
+        I agree to be contacted about this request.
+      </label>
+
+      <button class="button button-primary" type="submit">Send request</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>
