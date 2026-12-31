@@ -1,6 +1,5 @@
 const inbox = document.querySelector('#inbox');
 const role = sessionStorage.getItem('wosanova-role');
-const canReview = role === 'Physiotherapist' || role === 'Lead physiotherapist';
 
 function add(parent, tag, text, className = '') {
   const element = document.createElement(tag);
@@ -10,53 +9,47 @@ function add(parent, tag, text, className = '') {
   return element;
 }
 
-function showInbox() {
+async function showInbox() {
+  const { data, error } = await db.from('session_notes')
+    .select('*, referrals(patient_name, hospital_number, precautions, escalated)')
+    .eq('status', 'Pending supervisor review');
+
   inbox.replaceChildren();
-  if (!canReview) return add(inbox, 'p', 'Sign in as a physiotherapist to review notes.');
-
-  const pending = getReferrals()
-    .filter((item) => item.note?.status === 'Pending supervisor review')
-    .sort((a, b) => isEscalated(b) - isEscalated(a));
-
-  if (pending.length === 0) add(inbox, 'p', 'No notes waiting for review.');
-  pending.forEach(showCard);
+  if (error) return add(inbox, 'p', `Could not load notes: ${error.message}`, 'danger');
+  if (data.length === 0) add(inbox, 'p', 'No notes waiting for review.');
+  data.sort((a, b) => isEscalated(b.referrals) - isEscalated(a.referrals)).forEach(showCard);
 }
 
-function showCard(item) {
+function showCard(note) {
+  const patient = note.referrals;
   const card = add(inbox, 'article', '', 'patient-card');
-  add(card, 'h2', `${item.patientName} (${item.hospitalNumber})`);
-  if (isEscalated(item)) add(card, 'p', 'ESCALATED: clinician needed now', 'danger');
-  add(card, 'p', `Precautions: ${item.precautions}`);
-  add(card, 'p', `Drafted by: ${item.note.draftedBy}`);
-  add(card, 'p', `Subjective: ${item.note.subjective}`);
-  add(card, 'p', `Objective: ${item.note.objective}`);
-  add(card, 'p', `Assessment: ${item.note.assessment}`);
-  add(card, 'p', `Plan: ${item.note.plan}`);
+  add(card, 'h2', `${patient.patient_name} (${patient.hospital_number})`);
+  if (isEscalated(patient)) add(card, 'p', 'ESCALATED: clinician needed now', 'danger');
+  add(card, 'p', `Precautions: ${patient.precautions}`);
+  add(card, 'p', `Drafted by: ${note.drafted_by}`);
+  add(card, 'p', `Subjective: ${note.subjective}`);
+  add(card, 'p', `Objective: ${note.objective}`);
+  add(card, 'p', `Assessment: ${note.assessment}`);
+  add(card, 'p', `Plan: ${note.plan}`);
 
   const label = add(card, 'label', 'Comment (needed to return)');
   const comment = add(label, 'textarea', '', 'search-input');
   const message = add(card, 'p', '');
-  message.setAttribute('role', 'status');
 
-  const approve = add(card, 'button', 'Approve and sign', 'button button-secondary');
-  approve.type = 'button';
-  approve.addEventListener('click', () => {
-    updateReferral(item.createdAt, { note: { ...item.note, status: 'Signed', signedBy: role } });
-    showInbox();
-  });
-
-  const back = add(card, 'button', 'Return to student', 'button button-secondary');
-  back.type = 'button';
-  back.addEventListener('click', () => {
-    const text = comment.value.trim();
-    if (!text) {
-      message.textContent = 'Write a comment first.';
-      return;
-    }
-    updateReferral(item.createdAt, { note: { ...item.note, status: 'Returned', comment: text } });
-    showInbox();
+  [['Approve and sign', 'approve'], ['Return to student', 'return']].forEach(([text, action]) => {
+    const button = add(card, 'button', text, 'button button-secondary');
+    button.type = 'button';
+    button.addEventListener('click', async () => {
+      const { error } = await db.rpc('review_note', {
+        p_id: note.referral_id,
+        p_action: action,
+        p_comment: comment.value,
+        p_seen: note.updated_at
+      });
+      if (error) return (message.textContent = error.message);
+      showInbox();
+    });
   });
 }
 
-window.addEventListener('storage', showInbox);
 showInbox();

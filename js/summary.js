@@ -68,6 +68,11 @@ async function showSummary() {
       link.href = `${page}.html?id=${encodeURIComponent(id)}`;
     });
 
+  const { data: note } = await db.from('session_notes')
+    .select('status, comment').eq('referral_id', id).maybeSingle();
+  if (note) add('p', `Note: ${note.status}`);
+  if (note?.status === 'Returned') add('p', `Supervisor comment: ${note.comment}`, 'missing');
+
   const details = add('details', '');
   add('summary', 'History and full details', '', details);
   add('p', `Hospital number: ${item.hospital_number}`, '', details);

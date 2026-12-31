@@ -1,12 +1,10 @@
 const form = document.querySelector('#note-form');
 const statusMessage = document.querySelector('#form-status');
 const fields = document.querySelector('#note-fields');
-const draftButton = document.querySelector('#draft-button');
 const id = new URLSearchParams(location.search).get('id');
 const role = sessionStorage.getItem('wosanova-role');
 const isStudent = role === 'Physio student';
 const canSign = role === 'Physiotherapist' || role === 'Lead physiotherapist';
-const item = getReferrals().find((referral) => referral.createdAt === id);
 
 function lock(message) {
   fields.disabled = true;
@@ -14,47 +12,61 @@ function lock(message) {
   form.querySelectorAll('button').forEach((button) => (button.hidden = true));
 }
 
-if (isStudent) {
-  document.querySelector('#sign-button').hidden = true;
-  draftButton.textContent = 'Submit for review';
-}
+async function loadNote() {
+  fields.disabled = true;
+  const { data: patient } = await db.from('referrals')
+    .select('patient_name, hospital_number, precautions').eq('id', id).maybeSingle();
+  if (!patient) return lock('Patient not found. Return to the queue.');
 
-if (!item) {
-  lock('Patient not found. Return to the queue.');
-form.querySelectorAll('button').forEach((button) => (button.hidden = true));
-} else {
-  document.querySelector('#patient-line').textContent = `${item.patientName} (${item.hospitalNumber})`;
-  document.querySelector('#precautions-line').textContent = `Precautions: ${item.precautions}`;
+  const { data: note, error } = await db.from('session_notes')
+    .select('*').eq('referral_id', id).maybeSingle();
+  if (error) return lock(`Could not load the note: ${error.message}`);
 
-  if (item.note) {
+  document.querySelector('#patient-line').textContent =
+    `${patient.patient_name} (${patient.hospital_number})`;
+  document.querySelector('#precautions-line').textContent = `Precautions: ${patient.precautions}`;
+  fields.disabled = false;
+
+  if (note) {
     ['subjective', 'objective', 'assessment', 'plan'].forEach((name) => {
-      form.elements[name].value = item.note[name];
+      form.elements[name].value = note[name];
     });
-    form.elements.redFlag.checked = item.note.redFlag === 'on';
-    statusMessage.textContent = `${item.note.status}. Drafted by: ${item.note.draftedBy}.`;
+    form.elements.redFlag.checked = note.red_flag;
+    statusMessage.textContent = `${note.status}. Drafted by: ${note.drafted_by}.`;
+    if (note.comment) statusMessage.textContent += ` Supervisor comment: ${note.comment}`;
   }
 
-  if (item.note?.signedBy) lock(`Signed by ${item.note.signedBy}. This note is locked.`);
+  if (note?.status === 'Signed') lock(`Signed by ${note.signed_by}. This note is locked.`);
   else if (!isStudent && !canSign) lock('Your role cannot write this note.');
 }
 
-form.addEventListener('submit', (event) => {
+if (isStudent) {
+  document.querySelector('#sign-button').hidden = true;
+  document.querySelector('#draft-button').textContent = 'Submit for review';
+}
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const signing = event.submitter.value === 'sign' && canSign;
-  const saved = getReferrals().find((referral) => referral.createdAt === id);
   const note = Object.fromEntries(new FormData(form));
+  const signing = event.submitter.value === 'sign' && canSign;
+  fields.disabled = true;
 
-  note.draftedBy = saved.note?.draftedBy || role;
-  note.status = signing ? 'Signed' : isStudent ? 'Pending supervisor review' : 'Draft';
-  if (signing) note.signedBy = role;
+  const { error } = await db.rpc('save_note', {
+    p_id: id,
+    p_subjective: note.subjective,
+    p_objective: note.objective,
+    p_assessment: note.assessment,
+    p_plan: note.plan,
+    p_red_flag: note.redFlag === 'on',
+    p_sign: signing
+  });
 
-  const changes = { note };
-      if (note.redFlag && (!signing || !saved.note?.redFlag)) {
-    changes.review = 'Escalated: alert a clinician directly';
-    changes.escalated = true;
+  if (error) {
+    fields.disabled = false;
+    statusMessage.textContent = `Could not save: ${error.message}`;
+    return;
   }
-  updateReferral(id, changes);
-
-  if (signing) lock(`Signed by ${role}. This note is locked.`);
-  else statusMessage.textContent = `Saved: ${note.status}.`;
+  loadNote();
 });
+
+loadNote();
